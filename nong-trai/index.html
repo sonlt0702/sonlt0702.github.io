@@ -44,9 +44,9 @@ p { margin: 8px 0; font-size: 15px; line-height: 1.4; color: #8a6a45; }
 </div></div>
 <script>
 "use strict";
-const FILES = [["index.js.gz", 69929, 282807], ["index.wasm.gz", 9519862, 32012415], ["index.pck.gz", 55453002, 65676668]];          // [tên tệp, số byte tải về, số byte sau khi giải nén]
-const VERSION = "4.3-6f294682";
-const CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 65676668, "index.wasm": 32012415}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const FILES = [["index.js.gz", 69929, 282807], ["index.wasm.gz", 9519862, 32012415], ["index.pck.gz", 55453207, 65676892]];          // [tên tệp, số byte tải về, số byte sau khi giải nén]
+const VERSION = "4.3-0c6edfa4";
+const CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 65676892, "index.wasm": 32012415}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
 const WORDS = {
 	vi: ["Nông Trại Thư Giãn", "Đang tải %a / %b MB", "Nên dùng Wi-Fi cho lần tải đầu tiên. Lần sau vào nhanh hơn.", "Đã tải đủ!", "Vào chơi", "Mất mạng giữa chừng, phần đã tải vẫn được giữ.", "Thử lại", "Đang mở nông trại", "Muốn toàn màn hình: bấm nút Chia sẻ của Safari, chọn Thêm vào MH chính.", "Trình duyệt này không mở được game. Hãy cập nhật máy hoặc dùng Safari, Chrome mới.", "Game bị dừng. Tải lại trang để chơi tiếp, nông trại vẫn còn trên mạng.", "Tải lại trang", "Game đang mở ở tab khác. Bấm Chơi ở đây thì tab kia sẽ lưu nông trại rồi dừng.", "Chơi ở đây", "Đang chờ tab kia lưu nông trại"],
 	en: ["Chill Farm", "Downloading %a / %b MB", "Wi-Fi is best for the first download. Next time is faster.", "All downloaded!", "Play", "Connection lost. What you have downloaded is kept.", "Try again", "Opening your farm", "For full screen: tap Share in Safari, then Add to Home Screen.", "This browser cannot run the game. Please update your device or use a recent Safari or Chrome.", "The game stopped. Reload to keep playing, your farm is safe online.", "Reload", "The game is open in another tab. Tap Play here and the other tab will save and stop.", "Play here", "Waiting for the other tab to save"],
@@ -234,7 +234,17 @@ function broken(text) {
 // --- Phần game gọi tới, xem web.gd ---
 const live = {};                    // mã ô: ô thật
 let typed = () => {}, happen = () => {};
+// Godot có ô gõ ẩn riêng và cứ kéo con trỏ về nó hoặc về khung game, làm bàn phím không mở được. Đang có ô thật thì không cho kéo.
+const focus_ = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function (how) {
+	if (this.className === "ime" || this.id === "canvas" && $("boxes").childElementCount) return;
+	focus_.call(this, how);
+};
+const typing = () => { const e = document.activeElement; return !!(e && e.closest && e.closest("#boxes")); };
+const touch = matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
 window.nongtrai = {
+	/** Phần chiều cao màn hình đang bị bàn phím che. */
+	keys() { const v = window.visualViewport; return v && typing() ? Math.max(0, (innerHeight - v.height - v.offsetTop) / innerHeight) : 0; },
 	listen(a, b) { typed = a; happen = b; },
 	/** Nghe một phòng trên Firebase. Trả về đồ vật có take() lấy các tin mới và close(). */
 	stream(url) {
@@ -273,7 +283,7 @@ window.nongtrai = {
 			s.width = b.w * c.width + "px"; s.height = b.h * c.height + "px";
 			s.fontSize = Math.max(16, b.font * c.height) + "px";   // chữ nhỏ hơn 16px thì Safari tự phóng to trang
 			s.textAlign = b.left ? "left" : "center"; s.padding = b.many ? "12px" : "0 10px";
-			if (b.focus && !e.was) { e.focus(); }
+			if (b.focus && !e.was) { if (!touch || typing()) e.focus(); }   // máy chạm: chưa chạm vào ô mà tự đặt con trỏ thì bàn phím không mở
 			else if (!b.focus && e.was && document.activeElement === e && e.held) { e.blur(); }
 			e.held = b.focus;
 		}
@@ -281,7 +291,7 @@ window.nongtrai = {
 	}
 };
 addEventListener("resize", () => scrollTo(0, 0));
-$("canvas").addEventListener("pointerdown", () => { const e = document.activeElement; if (e && e.closest && e.closest("#boxes")) e.blur(); }, true);
+$("canvas").addEventListener("pointerdown", () => { if (typing()) document.activeElement.blur(); }, true);
 document.addEventListener("visibilitychange", () => {
 	if (old()) return gone();
 	if (document.hidden) wake();
