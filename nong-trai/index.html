@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=auto">
+<title>Nông Trại Thư Giãn</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7dbd59">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nông Trại">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: #7dbd59; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+body { position: fixed; inset: 0; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; color: #4a3420; }
+#canvas { display: block; position: absolute; inset: 0; outline: none; touch-action: none; }
+#boxes input, #boxes textarea { position: absolute; box-sizing: border-box; margin: 0; border: 0; background: transparent; color: #4a3420; font-family: inherit; font-weight: 700; outline: none; border-radius: 12px; -webkit-appearance: none; appearance: none; -webkit-user-select: text; user-select: text; touch-action: auto; resize: none; }
+#boxes ::placeholder { color: #b9a88c; opacity: 1; }
+#load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(#bfe8f5, #a9dc7c 60%, #7dbd59); z-index: 9; }
+#card { box-sizing: border-box; width: min(86vw, 420px); background: #fff7e3; border: 5px solid #b67b41; border-radius: 28px; padding: 22px; text-align: center; box-shadow: 0 10px 30px #0004; }
+#card img { width: 112px; border-radius: 26px; }
+h1 { font-size: 25px; margin: 10px 0 4px; color: #3f7a20; }
+p { margin: 8px 0; font-size: 15px; line-height: 1.4; color: #8a6a45; }
+#bar { height: 24px; border-radius: 12px; background: #5b4028; padding: 3px; margin: 16px 0 8px; }
+#fill { height: 100%; width: 0; min-width: 18px; border-radius: 9px; background: linear-gradient(#ffbd63, #f58f2a); }
+#num { font-weight: 700; font-size: 16px; color: #4a3420; }
+#go { display: none; width: 100%; font: 700 22px/1 inherit; font-family: inherit; font-size: 22px; font-weight: 700; color: #fff; background: #62b236; border: 0; border-bottom: 6px solid #45851f; border-radius: 22px; padding: 17px; margin-top: 12px; }
+#go.again { background: #f58f2a; border-color: #b5620f; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="boxes"></div>
+<div id="load"><div id="card">
+<img src="icon-192.png" alt="">
+<h1 id="name"></h1>
+<div id="bar"><div id="fill"></div></div>
+<div id="num"></div>
+<p id="tell"></p>
+<button id="go"></button>
+<p id="tip"></p>
+</div></div>
+<script>
+"use strict";
+const FILES = [["index.js.gz", 69929, 282807], ["index.wasm.gz", 9519862, 32012415], ["index.pck.gz", 55453002, 65676668]];          // [tên tệp, số byte tải về, số byte sau khi giải nén]
+const VERSION = "4.3-6f294682";
+const CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 65676668, "index.wasm": 32012415}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const WORDS = {
+	vi: ["Nông Trại Thư Giãn", "Đang tải %a / %b MB", "Nên dùng Wi-Fi cho lần tải đầu tiên. Lần sau vào nhanh hơn.", "Đã tải đủ!", "Vào chơi", "Mất mạng giữa chừng, phần đã tải vẫn được giữ.", "Thử lại", "Đang mở nông trại", "Muốn toàn màn hình: bấm nút Chia sẻ của Safari, chọn Thêm vào MH chính.", "Trình duyệt này không mở được game. Hãy cập nhật máy hoặc dùng Safari, Chrome mới.", "Game bị dừng. Tải lại trang để chơi tiếp, nông trại vẫn còn trên mạng.", "Tải lại trang", "Game đang mở ở tab khác. Bấm Chơi ở đây thì tab kia sẽ lưu nông trại rồi dừng.", "Chơi ở đây", "Đang chờ tab kia lưu nông trại"],
+	en: ["Chill Farm", "Downloading %a / %b MB", "Wi-Fi is best for the first download. Next time is faster.", "All downloaded!", "Play", "Connection lost. What you have downloaded is kept.", "Try again", "Opening your farm", "For full screen: tap Share in Safari, then Add to Home Screen.", "This browser cannot run the game. Please update your device or use a recent Safari or Chrome.", "The game stopped. Reload to keep playing, your farm is safe online.", "Reload", "The game is open in another tab. Tap Play here and the other tab will save and stop.", "Play here", "Waiting for the other tab to save"],
+	zh: ["悠闲农场", "正在下载 %a / %b MB", "首次下载建议使用Wi-Fi，下次会更快。", "下载完成！", "开始游戏", "网络中断，已下载的部分会保留。", "重试", "正在打开农场", "想要全屏：点Safari的分享按钮，选择添加到主屏幕。", "此浏览器无法运行游戏，请更新设备或使用新版Safari、Chrome。", "游戏已停止。重新加载即可继续，农场仍在网上。", "重新加载", "游戏已在另一个标签页中打开。点击在此游玩，另一个标签页会保存并停止。", "在此游玩", "正在等待另一个标签页保存"],
+	ko: ["힐링 농장", "내려받는 중 %a / %b MB", "처음에는 Wi-Fi를 권해요. 다음부터는 더 빨라요.", "모두 받았어요!", "시작하기", "연결이 끊겼어요. 받은 부분은 남아 있어요.", "다시 시도", "농장을 여는 중", "전체 화면: Safari 공유 버튼에서 홈 화면에 추가를 고르세요.", "이 브라우저에서는 실행할 수 없어요. 기기를 업데이트하거나 최신 Safari, Chrome을 쓰세요.", "게임이 멈췄어요. 새로고침하면 이어서 할 수 있어요.", "새로고침", "게임이 다른 탭에서 열려 있어요. 여기서 하기를 누르면 다른 탭은 저장하고 멈춰요.", "여기서 하기", "다른 탭이 저장하기를 기다리는 중"],
+	ja: ["のんびり農場", "ダウンロード中 %a / %b MB", "初回はWi-Fiがおすすめ。次回からは速くなります。", "ダウンロード完了！", "あそぶ", "通信が切れました。取得済みの分は残っています。", "もう一度", "農場を開いています", "全画面にするには、Safariの共有ボタンからホーム画面に追加。", "このブラウザでは動きません。端末を更新するか、新しいSafariやChromeをお使いください。", "ゲームが止まりました。再読み込みで続けられます。", "再読み込み", "ゲームは別のタブで開いています。ここで遊ぶを押すと、そのタブは保存して止まります。", "ここで遊ぶ", "別のタブの保存を待っています"]};
+const T = WORDS[(navigator.language || "vi").slice(0, 2)] || WORDS.en;
+const $ = id => document.getElementById(id);
+const total = FILES.reduce((n, f) => n + f[1], 0);
+const got = {};                     // tên tệp: {parts, size} phần đã về, hoặc {blob} khi đủ
+document.title = $("name").textContent = T[0];
+const phone = /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (phone && !navigator.standalone) $("tip").textContent = T[8];
+
+// Màn hình rất nét thì vẽ tối đa gấp đôi, để máy đỡ nóng và đỡ tốn bộ nhớ.
+if (window.devicePixelRatio > 2) Object.defineProperty(window, "devicePixelRatio", { get: () => 2 });
+
+function show() {
+	const n = FILES.reduce((s, f) => s + (got[f[0]] ? got[f[0]].size : 0), 0);
+	$("fill").style.width = (n / total * 100).toFixed(1) + "%";
+	$("num").textContent = Math.floor(n / total * 100) + "%  ·  " + T[1].replace("%a", (n / 1e6).toFixed(1)).replace("%b", (total / 1e6).toFixed(1));
+}
+
+function button(text, again, act) {
+	const b = $("go");
+	b.textContent = text; b.className = again ? "again" : ""; b.style.display = "block";
+	b.onclick = () => { b.style.display = "none"; act(); };
+}
+
+async function store() {
+	try { return await caches.open("nongtrai-" + VERSION); } catch (e) { return null; }
+}
+
+/** Tải một tệp. Đang dở mà rớt mạng thì lần sau chỉ xin phần còn thiếu. */
+async function pull(file, box) {
+	const [name, size] = file;
+	const e = got[name] || (got[name] = { parts: [], size: 0 });
+	if (e.blob) return;
+	if (box) {
+		const old = await box.match(name).catch(() => null);
+		const blob = old && await old.blob().catch(() => null);
+		if (blob && blob.size === size) { e.blob = blob; e.size = size; show(); return; }
+	}
+	const ask = name + "?v=" + VERSION;
+	const stop = new AbortController();
+	let last = performance.now();
+	const watch = setInterval(() => { if (performance.now() - last > 25000) stop.abort(); }, 2000);   // im quá lâu coi như rớt mạng
+	try {
+		const answer = await fetch(ask, { signal: stop.signal, headers: e.size ? { Range: "bytes=" + e.size + "-" } : {} });
+		if (!answer.ok) throw new Error("HTTP " + answer.status);
+		if (e.size && answer.status !== 206) { e.parts = []; e.size = 0; }
+		const pipe = answer.body.getReader();
+		for (;;) {
+			const { done, value } = await pipe.read();
+			if (done) break;
+			last = performance.now();
+			e.parts.push(value); e.size += value.length; show();
+		}
+	} finally { clearInterval(watch); }
+	if (e.size !== size) {
+		if (e.size > size) { e.parts = []; e.size = 0; }
+		throw new Error("thieu " + name);
+	}
+	e.blob = new Blob(e.parts); e.parts = [];
+	if (box) await box.put(name, new Response(e.blob)).catch(() => {});
+}
+
+async function download() {
+	$("tell").textContent = T[2];
+	show();
+	const box = await store();
+	for (const f of FILES) {
+		for (let turn = 0; ; turn++) {
+			try { await pull(f, box); break; } catch (err) {
+				console.warn(err);
+				if (turn < 2 && navigator.onLine) { await new Promise(r => setTimeout(r, 1500 * (turn + 1))); continue; }
+				$("tell").textContent = T[5]; show();
+				button(T[6], true, download);
+				return;
+			}
+		}
+	}
+	try {
+		for (const k of await caches.keys()) if (k.startsWith("nongtrai-") && k !== "nongtrai-" + VERSION) await caches.delete(k);   // bỏ bản cũ
+	} catch (e) {}
+	if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+	enter(500);
+}
+
+// --- Mỗi trình duyệt chỉ chơi ở một tab ---
+const ME = Math.random().toString(36).slice(2), MARK = "nongtrai-tab";
+const line = window.BroadcastChannel ? new BroadcastChannel("nongtrai") : null;
+let playing = false, leaving = false, hear = null;
+
+const mark = () => { try { return localStorage.getItem(MARK); } catch (e) { return ME; } };
+/** Hỏi các tab khác một câu, có tab trả lời trong thời hạn thì là true. */
+const ask = (word, reply, ms) => new Promise(done => {
+	if (!line) return done(false);
+	const t = setTimeout(() => { hear = null; done(false); }, ms);
+	hear = w => { if (w === reply) { clearTimeout(t); hear = null; done(true); } };
+	line.postMessage(word);
+});
+if (line) line.onmessage = e => {
+	if (hear) hear(e.data);
+	if (e.data === "hoi" && playing) line.postMessage("co");
+	if (e.data === "nhuong" && playing) give();
+};
+/** Nhường cho tab khác: lưu nông trại rồi tải lại trang, trang mới sẽ báo game đang mở ở tab kia. */
+function give() {
+	if (leaving) return;
+	if (mark() !== ME) return gone();   // tab này bị đóng băng từ lâu, nông trại đang giữ đã cũ nên không lưu
+	leaving = true;
+	wake();
+	happen("dong");
+	setTimeout(gone, 9000);
+}
+function gone() { playing = false; if (line) line.postMessage("xong"); location.reload(); }
+const old = () => playing && !leaving && mark() !== ME;
+addEventListener("storage", e => { if (e.key === MARK && old()) gone(); });
+
+async function enter(ms, tapped) {
+	if (await ask("hoi", "co", ms)) {
+		$("tell").textContent = T[12];
+		button(T[13], true, async () => { $("tell").textContent = T[14]; await ask("nhuong", "xong", 10000); play(); });
+	} else if (tapped) play();
+	else { $("tell").textContent = T[3]; button(T[4], false, () => enter(150, true)); }
+}
+
+// --- Trang bị che thì trình duyệt ngừng vẽ, game đứng luôn. Cho chạy thêm một lúc để kịp lưu nông trại lên mạng. ---
+const raf = window.requestAnimationFrame.bind(window), unraf = window.cancelAnimationFrame.bind(window), jobs = new Map();
+let clock = null, until = 0;
+const run = (id, t) => { const f = jobs.get(id); if (f) { jobs.delete(id); if (old()) gone(); else f(t); } };
+window.requestAnimationFrame = f => { const id = raf(t => run(id, t)); jobs.set(id, f); return id; };
+window.cancelAnimationFrame = id => { jobs.delete(id); unraf(id); };
+function wake() {
+	until = performance.now() + 15000;
+	if (clock) return;
+	clock = new Worker(URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 50)"])));
+	clock.onmessage = () => {
+		if (!document.hidden && !leaving || performance.now() > until) { clock.terminate(); clock = null; return; }
+		for (const id of [...jobs.keys()]) run(id, performance.now());
+	};
+}
+
+const open_ = name => got[name].blob.stream().pipeThrough(new DecompressionStream("gzip"));
+const plain_fetch = window.fetch.bind(window);
+
+async function play() {
+	playing = true;
+	try { localStorage.setItem(MARK, ME); } catch (e) {}
+	$("tell").textContent = T[7];
+	$("num").textContent = "";
+	try {
+		// Máy phát tiếng phải được bật ngay trong cú chạm này.
+		const js = await new Response(open_("index.js.gz")).blob();
+		window.fetch = (what, how) => {
+			const name = String(what.url || what).split("?")[0].split("/").pop() + ".gz";
+			if (!got[name] || !got[name].blob) return plain_fetch(what, how);
+			const type = name.endsWith(".wasm.gz") ? "application/wasm" : "application/octet-stream";
+			const answer = new Response(open_(name), { headers: { "Content-Type": type } });
+			got[name] = {};   // giao cho game rồi thì bỏ, đỡ tốn bộ nhớ
+			return Promise.resolve(answer);
+		};
+		await new Promise((yes, no) => {
+			const s = document.createElement("script");
+			s.src = URL.createObjectURL(js); s.onload = yes; s.onerror = no;
+			document.head.appendChild(s);
+		});
+		CONFIG.canvas = $("canvas");
+		CONFIG.onExit = () => broken(T[10]);
+		await new Engine(CONFIG).startGame();
+	} catch (err) {
+		console.error(err);
+		broken(T[10]);
+	}
+}
+
+function broken(text) {
+	playing = false;
+	$("load").style.display = "flex";
+	$("tell").textContent = text;
+	button(T[11], true, () => location.reload());
+}
+
+// --- Phần game gọi tới, xem web.gd ---
+const live = {};                    // mã ô: ô thật
+let typed = () => {}, happen = () => {};
+window.nongtrai = {
+	listen(a, b) { typed = a; happen = b; },
+	/** Nghe một phòng trên Firebase. Trả về đồ vật có take() lấy các tin mới và close(). */
+	stream(url) {
+		let news = [];
+		const s = new EventSource(url);
+		for (const k of ["put", "patch", "keep-alive", "cancel", "auth_revoked"]) s.addEventListener(k, e => news.push([k, e.data || ""]));
+		s.onerror = () => { s.close(); news.push(["error", ""]); };
+		return { take() { if (!news.length) return "[]"; const w = JSON.stringify(news); news = []; return w; }, close() { s.close(); } };
+	},
+	gone,
+	ready() { $("load").style.display = "none"; },
+	boxes(words) {
+		const list = JSON.parse(words), c = $("canvas").getBoundingClientRect(), keep = {};
+		for (const b of list) {
+			keep[b.id] = 1;
+			let e = live[b.id];
+			if (!e) {
+				e = live[b.id] = document.createElement(b.many ? "textarea" : "input");
+				e.know = ""; e.was = false;
+				e.autocapitalize = "off"; e.spellcheck = false; e.setAttribute("autocorrect", "off");
+				e.addEventListener("input", () => { e.know = e.value; typed(b.id, e.value); });
+				e.addEventListener("focus", () => { e.was = true; happen("vao", b.id); });
+				e.addEventListener("blur", () => { e.was = false; happen("ra", b.id); scrollTo(0, 0); });
+				e.addEventListener("keydown", k => { if (k.key === "Enter" && !b.many && !k.isComposing) { k.preventDefault(); happen("xong", b.id); } });
+				$("boxes").appendChild(e);
+			}
+			if (!b.many) {
+				e.type = b.secret ? "password" : "text"; e.inputMode = b.mail ? "email" : "text"; e.enterKeyHint = "done";
+				e.autocomplete = b.secret ? "current-password" : b.mail ? "username" : "off";
+				if (b.most > 0) e.maxLength = b.most;
+			}
+			e.placeholder = b.hint;
+			if (b.text !== e.know) { e.know = b.text; e.value = b.text; }
+			const s = e.style;
+			s.left = c.left + b.x * c.width + "px"; s.top = c.top + b.y * c.height + "px";
+			s.width = b.w * c.width + "px"; s.height = b.h * c.height + "px";
+			s.fontSize = Math.max(16, b.font * c.height) + "px";   // chữ nhỏ hơn 16px thì Safari tự phóng to trang
+			s.textAlign = b.left ? "left" : "center"; s.padding = b.many ? "12px" : "0 10px";
+			if (b.focus && !e.was) { e.focus(); }
+			else if (!b.focus && e.was && document.activeElement === e && e.held) { e.blur(); }
+			e.held = b.focus;
+		}
+		for (const id in live) if (!keep[id]) { live[id].remove(); delete live[id]; }
+	}
+};
+addEventListener("resize", () => scrollTo(0, 0));
+$("canvas").addEventListener("pointerdown", () => { const e = document.activeElement; if (e && e.closest && e.closest("#boxes")) e.blur(); }, true);
+document.addEventListener("visibilitychange", () => {
+	if (old()) return gone();
+	if (document.hidden) wake();
+	happen(document.hidden ? "an" : "hien");
+});
+document.addEventListener("gesturestart", e => e.preventDefault());
+$("canvas").addEventListener("contextmenu", e => e.preventDefault());
+$("canvas").addEventListener("webglcontextlost", () => broken(T[10]));
+
+if (!window.DecompressionStream || !window.WebAssembly || !document.createElement("canvas").getContext("webgl2")) $("tell").textContent = T[9];
+else download();
+</script>
+</body>
+</html>
