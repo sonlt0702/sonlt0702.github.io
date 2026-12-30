@@ -44,9 +44,9 @@ p { margin: 8px 0; font-size: 15px; line-height: 1.4; color: #8a6a45; }
 </div></div>
 <script>
 "use strict";
-const FILES = [["js-c430d0e8fbfd.gz", 67595, 282807, "index.js"], ["wasm-ff9a6dd12862.gz", 9165787, 32012415, "index.wasm"], ["pck-aab564580e98.gz", 680757, 825328, "index.pck"], ["pck-08ef46887cac.gz", 5933905, 6291456, "index.pck"], ["pck-a7fa22f3d78a.gz", 570466, 578168, "index.pck"], ["pck-c8f9310387eb.gz", 1538242, 1576096, "index.pck"], ["pck-80b489831ce9.gz", 1267178, 1287600, "index.pck"], ["pck-7f18247bd158.gz", 1494748, 1891056, "index.pck"], ["pck-77a6ab3e12e8.gz", 965705, 1622816, "index.pck"], ["pck-93da895c6a3b.gz", 4471681, 6136024, "index.pck"], ["pck-e358017afb21.gz", 1547480, 1925128, "index.pck"], ["pck-2f2ad53142c9.gz", 2179019, 3299504, "index.pck"], ["pck-05fce97917ea.gz", 587107, 1015088, "index.pck"], ["pck-4ea253e2b9c3.gz", 2326959, 3456296, "index.pck"], ["pck-fd25914de91e.gz", 3820767, 6291456, "index.pck"], ["pck-99ace5b63455.gz", 3242690, 3890552, "index.pck"], ["pck-1e3330565dd3.gz", 2466593, 6291456, "index.pck"], ["pck-422693e988c4.gz", 2387055, 5861232, "index.pck"], ["pck-71cab8ad40ef.gz", 2629140, 2652152, "index.pck"], ["pck-a7910e0f1ddf.gz", 5960318, 6005104, "index.pck"], ["pck-3025cf03525c.gz", 4034158, 4270492, "index.pck"]];          // [tên khúc, số byte tải về, số byte sau khi giải nén, thuộc tệp nào]; tên khúc đổi theo nội dung
-const VERSION = "4.7.5-1eb5453a";
-const CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 65167004, "index.wasm": 32012415}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+const FILES = [["js-c430d0e8fbfd.gz", 67595, 282807, "index.js"], ["wasm-ff9a6dd12862.gz", 9165787, 32012415, "index.wasm"], ["pck-29ebe071b94b.gz", 1289764, 1315592, "index.pck"], ["pck-d71f8dc969d1.gz", 1900409, 2160232, "index.pck"], ["pck-5a2e452e0dc0.gz", 1405555, 1700264, "index.pck"], ["pck-6de481be9390.gz", 4666899, 5742336, "index.pck"], ["pck-00700db41618.gz", 1739330, 1787360, "index.pck"], ["pck-08d8a18fdae2.gz", 1143554, 1188152, "index.pck"], ["pck-16babea1540c.gz", 1403412, 1435680, "index.pck"], ["pck-3450b9bd7c58.gz", 4614677, 5028532, "index.pck"], ["pck-2cc1ea773ed4.gz", 1335421, 1730744, "them_1.pck"], ["pck-77a6ab3e12e8.gz", 965705, 1622816, "them_1.pck"], ["pck-0ac081aac97c.gz", 4471390, 6135752, "them_1.pck"], ["pck-250218012005.gz", 1547261, 1924856, "them_1.pck"], ["pck-2f2ad53142c9.gz", 2179019, 3299504, "them_1.pck"], ["pck-05fce97917ea.gz", 587107, 1015088, "them_1.pck"], ["pck-e31ca4d57718.gz", 2326868, 3456024, "them_1.pck"], ["pck-85d73d3e98ff.gz", 3820768, 6291456, "them_1.pck"], ["pck-564333e53939.gz", 864944, 1423132, "them_1.pck"], ["pck-1df4c332403e.gz", 5951652, 6291456, "them_2.pck"], ["pck-2af0c2ff9240.gz", 1530808, 6291456, "them_2.pck"], ["pck-b736ab3a0640.gz", 1316867, 3518760, "them_2.pck"], ["pck-c2ba86eb0537.gz", 5644998, 5710392, "them_2.pck"], ["pck-fd678585bbfb.gz", 3007491, 3259740, "them_2.pck"]];          // [tên khúc, số byte tải về, số byte sau khi giải nén, thuộc tệp nào]; tên khúc đổi theo nội dung
+const VERSION = "4.8-12aa13bc";
+const CONFIG = {"args": [], "canvasResizePolicy": 2, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": true, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 72329092, "index.wasm": 32012415}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
 const WORDS = {
 	vi: ["Nông Trại Thư Giãn", "Đang tải %a / %b MB", "Nên dùng Wi-Fi cho lần tải đầu tiên. Lần sau vào nhanh hơn.", "Đã tải đủ!", "Vào chơi", "Mất mạng giữa chừng, phần đã tải vẫn được giữ.", "Thử lại", "Đang mở nông trại", "Muốn toàn màn hình: bấm nút Chia sẻ của Safari, chọn Thêm vào MH chính.", "Trình duyệt này không mở được game. Hãy cập nhật máy hoặc dùng Safari, Chrome mới.", "Game bị dừng. Tải lại trang để chơi tiếp, nông trại vẫn còn trên mạng.", "Tải lại trang", "Game đang mở ở tab khác. Bấm Chơi ở đây thì tab kia sẽ lưu nông trại rồi dừng.", "Chơi ở đây", "Đang chờ tab kia lưu nông trại"],
 	en: ["Chill Farm", "Downloading %a / %b MB", "Wi-Fi is best for the first download. Next time is faster.", "All downloaded!", "Play", "Connection lost. What you have downloaded is kept.", "Try again", "Opening your farm", "For full screen: tap Share in Safari, then Add to Home Screen.", "This browser cannot run the game. Please update your device or use a recent Safari or Chrome.", "The game stopped. Reload to keep playing, your farm is safe online.", "Reload", "The game is open in another tab. Tap Play here and the other tab will save and stop.", "Play here", "Waiting for the other tab to save"],
@@ -55,7 +55,10 @@ const WORDS = {
 	ja: ["のんびり農場", "ダウンロード中 %a / %b MB", "初回はWi-Fiがおすすめ。次回からは速くなります。", "ダウンロード完了！", "あそぶ", "通信が切れました。取得済みの分は残っています。", "もう一度", "農場を開いています", "全画面にするには、Safariの共有ボタンからホーム画面に追加。", "このブラウザでは動きません。端末を更新するか、新しいSafariやChromeをお使いください。", "ゲームが止まりました。再読み込みで続けられます。", "再読み込み", "ゲームは別のタブで開いています。ここで遊ぶを押すと、そのタブは保存して止まります。", "ここで遊ぶ", "別のタブの保存を待っています"]};
 const T = WORDS[(navigator.language || "vi").slice(0, 2)] || WORDS.en;
 const $ = id => document.getElementById(id);
-const total = FILES.reduce((n, f) => n + f[1], 0);
+const FIRST = FILES.filter(f => !f[3].startsWith("them")), MORE = FILES.filter(f => f[3].startsWith("them"));   // MORE: hình tải tiếp trong lúc chơi
+const PACKS = [...new Set(MORE.map(f => f[3]))];
+const sum = list => list.reduce((n, f) => n + f[1], 0), have = list => list.reduce((s, f) => s + (got[f[0]] ? got[f[0]].size : 0), 0);
+const total = sum(FIRST);
 const got = {};                     // tên tệp: {parts, size} phần đã về, hoặc {blob} khi đủ
 document.title = $("name").textContent = T[0];
 const phone = /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -65,7 +68,7 @@ if (phone && !navigator.standalone) $("tip").textContent = T[8];
 if (window.devicePixelRatio > 2) Object.defineProperty(window, "devicePixelRatio", { get: () => 2 });
 
 function show() {
-	const n = FILES.reduce((s, f) => s + (got[f[0]] ? got[f[0]].size : 0), 0);
+	const n = have(FIRST);
 	$("fill").style.width = (n / total * 100).toFixed(1) + "%";
 	$("num").textContent = Math.floor(n / total * 100) + "%  ·  " + T[1].replace("%a", (n / 1e6).toFixed(1)).replace("%b", (total / 1e6).toFixed(1));
 }
@@ -87,26 +90,32 @@ function fresh() {
 		if (n >= 2) return false;
 		sessionStorage.setItem("nongtrai-lai", n + 1);
 	} catch (e) { return false; }
-	location.reload();
+	if (playing) give(); else location.reload();   // đang chơi thì lưu nông trại rồi mới tải lại
 	return true;
+}
+
+/** Khúc này còn trong kho từ lần trước thì lấy ra. */
+async function kept(file, box) {
+	const [name, size] = file;
+	const old = box && await box.match(name).catch(() => null);
+	const blob = old && await old.blob().catch(() => null);
+	if (!blob || blob.size !== size) return false;
+	const e = got[name] = { parts: [], size, blob };
+	return !!e;
 }
 
 /** Tải một tệp. Đang dở mà rớt mạng thì lần sau chỉ xin phần còn thiếu. */
 async function pull(file, box) {
 	const [name, size] = file;
 	const e = got[name] || (got[name] = { parts: [], size: 0 });
-	if (e.blob) return;
-	if (box) {
-		const old = await box.match(name).catch(() => null);
-		const blob = old && await old.blob().catch(() => null);
-		if (blob && blob.size === size) { e.blob = blob; e.size = size; show(); return; }
-	}
+	if (e.blob || e.size === size && !e.parts.length) return;
+	if (!e.size && await kept(file, box)) return show();
 	const stop = new AbortController();
 	let last = performance.now();
 	const watch = setInterval(() => { if (performance.now() - last > 25000) stop.abort(); }, 2000);   // im quá lâu coi như rớt mạng
 	try {
 		const answer = await fetch(name, { signal: stop.signal, headers: e.size ? { Range: "bytes=" + e.size + "-" } : {} });
-		if (answer.status === 404 && fresh()) return new Promise(() => {});
+		if (answer.status === 404 && fresh()) return new Promise(() => {});   // chờ trang tải lại
 		if (!answer.ok) throw new Error("HTTP " + answer.status);
 		if (e.size && answer.status !== 206) { e.parts = []; e.size = 0; }
 		const pipe = answer.body.getReader();
@@ -129,7 +138,7 @@ async function download() {
 	$("tell").textContent = T[2];
 	show();
 	const box = await store();
-	for (const f of FILES) {
+	for (const f of FIRST) {
 		for (let turn = 0; ; turn++) {
 			try { await pull(f, box); break; } catch (err) {
 				console.warn(err);
@@ -140,13 +149,34 @@ async function download() {
 			}
 		}
 	}
+	for (const f of MORE) if (!got[f[0]]) await kept(f, box);   // từng chơi rồi thì có sẵn cả phần sau, vào là đủ
+	rest(box);
+	enter(500);
+}
+
+/** Tải tiếp phần còn lại trong lúc chơi, rớt mạng thì đợi rồi tải tiếp chỗ dở. */
+async function rest(box) {
+	for (const f of MORE) for (let turn = 0; ; turn++) {
+		try { await pull(f, box); break; } catch (err) { console.warn(err); await new Promise(r => setTimeout(r, Math.min(15000, 2000 * (turn + 1)))); }
+	}
 	try {
 		for (const k of await caches.keys()) if (k.startsWith("nongtrai-") && k !== "nongtrai-kho") await caches.delete(k);   // bỏ bản cũ
 		if (box) for (const k of await box.keys()) if (!FILES.some(f => k.url.endsWith("/" + f[0]))) await box.delete(k);
 		sessionStorage.removeItem("nongtrai-lai");
 	} catch (e) {}
 	if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-	enter(500);
+}
+
+/** Gói nào về đủ thì đưa cho game đang chạy. */
+async function hand_over(engine) {
+	for (const p of PACKS) {
+		while (!MORE.every(f => f[3] !== p || got[f[0]] && got[f[0]].blob)) await new Promise(r => setTimeout(r, 300));
+		const raw = await new Response(open_(p)).arrayBuffer();
+		if (leaving) return;
+		engine.copyToFS("/" + p, raw);
+		happen("them", p);
+		await new Promise(r => setTimeout(r, 300));
+	}
 }
 
 // --- Mỗi trình duyệt chỉ chơi ở một tab ---
@@ -214,7 +244,7 @@ function open_(whole) {
 				if (!list.length) return out.close();
 				const name = list.shift();
 				pipe = got[name].blob.stream().pipeThrough(new DecompressionStream("gzip")).getReader();
-				got[name] = {};
+				got[name] = { size: got[name].size };
 			}
 			const { done, value } = await pipe.read();
 			if (!done) return out.enqueue(value);
@@ -245,7 +275,10 @@ async function play() {
 		});
 		CONFIG.canvas = $("canvas");
 		CONFIG.onExit = () => broken(T[10]);
-		await new Engine(CONFIG).startGame();
+		const engine = new Engine(CONFIG), full = MORE.every(f => got[f[0]] && got[f[0]].blob);
+		if (full) for (const p of PACKS) engine.preloadFile(p, "/" + p);
+		await engine.startGame();
+		if (!full) hand_over(engine).catch(err => { console.error(err); broken(T[10]); });
 	} catch (err) {
 		console.error(err);
 		broken(T[10]);
@@ -283,6 +316,7 @@ window.nongtrai = {
 		return { take() { if (!news.length) return "[]"; const w = JSON.stringify(news); news = []; return w; }, close() { s.close(); } };
 	},
 	gone,
+	part() { return MORE.length ? have(MORE) / sum(MORE) : 1; },
 	ready() { $("load").style.display = "none"; },
 	boxes(words) {
 		const list = JSON.parse(words), c = $("canvas").getBoundingClientRect(), keep = {};
