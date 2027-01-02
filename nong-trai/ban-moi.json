@@ -1,0 +1,50 @@
+{
+ "code": 62,
+ "name": "5.6",
+ "url": "https://sonlt0702.github.io/nong-trai/nong-trai.apk?v=064407e5",
+ "size": 98537344,
+ "sha256": "064407e549e6f13f4cb14a7f974d40d47d9c7c33139e2c0edc1f59bddd7c8c22",
+ "may32": {
+  "url": "https://sonlt0702.github.io/nong-trai/nong-trai-32.apk?v=2989c832",
+  "size": 100119388,
+  "sha256": "2989c8329b31b593b21b37a3c8f18c1899b723aa7405d248a9736735f80d8a7a"
+ },
+ "need": 0,
+ "notes": {
+  "vi": [
+   "Nuôi theo đợt, đất tốt, nhà máy làm nhiều món",
+   "Năm công trình làm đẹp thành phố",
+   "Đấu giá cuối tuần, bộ sưu tập tháng",
+   "25 nội thất mới, xoay được bốn hướng",
+   "Bán hàng trong kho theo số lượng"
+  ],
+  "en": [
+   "Animal rounds, better soil, smarter factories",
+   "Five landmarks to light up the city",
+   "Weekend auctions and monthly collections",
+   "25 new furniture pieces, four-way turning",
+   "Sell any amount from your storage"
+  ],
+  "zh": [
+   "分批养殖、好土壤、更强工厂",
+   "五座建筑装点城市",
+   "周末拍卖、每月收藏",
+   "25件新家具，可四向旋转",
+   "仓库可按数量出售"
+  ],
+  "ko": [
+   "묶음 사육, 좋은 흙, 똑똑한 공장",
+   "도시를 꾸미는 건물 다섯 채",
+   "주말 경매와 월간 컬렉션",
+   "새 가구 25개, 네 방향 회전",
+   "창고에서 원하는 수만큼 판매"
+  ],
+  "ja": [
+   "まとめ飼育、良い土、賢い工場",
+   "街を彩る5つの建物",
+   "週末オークションと月のコレクション",
+   "新しい家具25点、4方向に回転",
+   "倉庫から好きな数だけ販売"
+  ]
+ }
+}
